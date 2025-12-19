@@ -1,0 +1,388 @@
+/* --- Global Reset & Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Poppins', sans-serif; /* FONT BARU */
+    background-color: #0F172A; /* Latar belakang Dark Slate (Biru Gelap) */
+    color: #E2E8F0; /* Teks Putih Pucat */
+    line-height: 1.6;
+}
+
+/* --- Navigation Bar (Navbar) --- */
+nav {
+    background-color: #1E293B; /* Kontainer sedikit lebih terang */
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border-bottom: 3px solid #8B5CF6; /* Aksen Ungu Elektrik */
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: #E2E8F0; /* Teks Putih Pucat */
+    text-decoration: none;
+    font-weight: 600; /* Sedikit lebih ringan dari 700 */
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+    color: #8B5CF6; /* Ganti warna teks saat hover (Ungu) */
+    transform: translateY(-2px);
+}
+
+/* --- Main Content (DIPERBARUI) --- */
+main {
+    /* Hapus margin dan ganti dengan padding agar penuh */
+    padding: 2rem;
+}
+
+h1 {
+    color: #FFFFFF; /* Judul Putih Cerah */
+    margin-bottom: 1.5rem;
+    font-size: 2.8rem; /* Judul lebih besar dan "bold" */
+    font-weight: 700;
+    /* Efek "glow" halus pada teks */
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+/* --- Styling Card (DIPERBARUI) --- */
+.card {
+    background: #1E293B; /* Warna kontainer gelap */
+    padding: 2.5rem;
+    border-radius: 8px;
+    /* Box shadow diganti jadi "glow" */
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+    border: 1px solid #334155; /* Border gelap yang halus */
+    transition: all 0.3s ease;
+    
+    /* HAPUS margin dan max-width dari sini */
+}
+
+/* BARU: Class khusus untuk card di halaman Home */
+.card-centered {
+    max-width: 900px;
+    margin: 0 auto; /* Tetap di tengah */
+}
+
+
+.card p {
+    font-size: 1.1rem;
+    color: #94A3B8; /* Teks abu-abu muda (lebih redup) */
+    margin-bottom: 1.5rem;
+}
+
+/* Efek "mengangkat" dan "glow" saat di-hover */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); /* Glow lebih kuat */
+    border-color: #8B5CF6; /* Border menyala */
+}
+
+.btn {
+    display: inline-block;
+    /* Gradient Ungu Elektrik */
+    background: linear-gradient(to right, #8B5CF6, #7C3AED);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    /* Shadow "glow" ungu */
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    /* Shadow "glow" ungu lebih kuat */
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+/* --- Styling untuk Dashboard Iframe --- */
+.dashboard-container {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e9ecef; /* Border halus */
+    transition: all 0.3s ease; /* Transisi untuk hover */
+}
+
+.iframe-wrapper iframe {
+    width: 100%;
+    min-height: 90vh;
+    border: none;
+    border-radius: 4px;
+    
+    /* TRIK AJAIB: Memaksa iframe (Looker) menjadi dark mode.
+    */
+    filter: invert(1) hue-rotate(180deg);
+}
+
+
+/* --- Layout Halaman Prediksi (2 Kotak) (DIPERBARUI) --- */
+.predict-page-layout {
+    display: grid;
+    /* Kolom form (3 bagian), Kolom hasil (1 bagian) */
+    grid-template-columns: 3fr 1fr; /* <-- DIPERBARUI JADI 3fr */
+    gap: 2rem; /* Jarak antar kotak */
+    max-width: none; /* Pastikan ini full-width */
+}
+
+.result-card {
+    /* Trik Keren: Ini membuat kotak hasil tetap terlihat saat Anda scroll form */
+    position: sticky;
+    top: 2rem; 
+    align-self: flex-start; /* Memastikan 'sticky' berfungsi dengan baik */
+
+    /* Atur agar konten di dalamnya center-vertikal */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 250px; /* Tinggi minimal agar terlihat bagus */
+}
+
+
+/* --- Styling untuk Placeholder Hasil --- */
+.prediction-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    background-color: transparent; /* Transparan */
+    border: 2px dashed #334155; /* Garis putus-putus */
+    border-radius: 8px;
+    height: 100%;
+    min-height: 150px; /* Tinggi minimal */
+}
+.prediction-placeholder h2 {
+    color: #94A3B8;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+.prediction-placeholder p {
+    color: #64748B; /* Teks lebih redup */
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* --- Style Hasil Prediksi --- */
+.prediction-result {
+    margin-top: 0; 
+    text-align: center;
+}
+
+/* --- Penyesuaian Form --- */
+.prediction-form {
+    margin-top: 2rem; 
+}
+.form-grid {
+    display: grid;
+    /* Buat 2 kolom di desktop */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: #94A3B8; /* Teks abu-abu muda */
+}
+.form-group input {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    padding: 0.75rem;
+    background-color: #0F172A; /* Latar belakang input gelap */
+    border: 1px solid #334155; /* Border gelap */
+    color: #E2E8F0; /* Teks putih */
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: #8B5CF6; /* Border ungu saat fokus */
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3); /* Glow ungu saat fokus */
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    /* Stack layout (tumpuk) di layar kecil/tablet */
+    .predict-page-layout {
+        grid-template-columns: 1fr; /* Ubah jadi 1 kolom */
+    }
+    
+    .result-card {
+        position: static; /* Matikan 'sticky' */
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 1.5rem 1rem; /* Padding lebih kecil di mobile */
+    }
+    .nav-container {
+        flex-direction: column;
+    }
+    .nav-title {
+        margin-bottom: 1rem;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: space-around;
+    }
+    .nav-links li {
+        margin: 0 0.5rem;
+    }
+    h1 {
+        font-size: 2rem; /* Sesuaikan ukuran font H1 untuk mobile */
+    }
+    
+    .form-grid {
+        /* Ubah jadi 1 kolom di mobile */
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- BARU: Membuat rata tengah tulisan di card form --- */
+.form-card {
+    text-align: center; /* Membuat h1 dan p rata tengah */
+}
+
+.form-group {
+    text-align: left; /* Memastikan label di dalam form tetap rata kiri */
+}
+
+/* --- BARU: Mengurangi jarak vertikal di card form --- */
+
+/* Kurangi padding atas dan bawah pada kotak form */
+.form-card {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+/* Kurangi jarak di bawah judul H1 */
+.form-card > h1 {
+    margin-bottom: 0.75rem; /* Jarak dari 1.5rem -> 0.75rem */
+}
+
+/* Kurangi jarak di bawah paragraf */
+.form-card > p {
+    margin-bottom: 1.5rem; /* Jarak dari 1.5rem (tetap, tapi form-nya lebih dekat) */
+}
+
+/* Kurangi jarak di atas form */
+.prediction-form {
+    margin-top: 1.5rem; /* Jarak dari 2rem -> 1.5rem */
+}
+
+.card-centered {
+    text-align: center;
+}
+
+/* --- BARU: Style untuk Hasil Prediksi yang Menarik --- */
+
+.prediction-result {
+    margin-top: 0;
+    text-align: center;
+}
+
+/* Hapus style h3 yang lama (warna teal) */
+.prediction-result h3 {
+    color: inherit; /* Akan di-override oleh class di bawah */
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+/* Style untuk Icon Baru (SVG) */
+.result-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0.5rem auto 1rem auto;
+}
+
+.result-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Style untuk Teks Hasil (h3) */
+.prediction-result h3 {
+    font-size: 2.25rem; /* Lebih besar */
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+/* Style untuk Teks Keyakinan (p) */
+.prediction-result p.confidence {
+    font-size: 1rem;
+    color: #94A3B8; /* Abu-abu muda */
+    margin: 0;
+}
+
+/* --- WARNA DINAMIS --- */
+
+/* HIJAU (Bertahan) */
+.result-no h3, .result-no .result-icon svg {
+    color: #10B981; /* Hijau Emerald */
+}
+.result-no {
+    /* Tambahkan border dan glow hijau */
+    border-color: #10B981;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+/* MERAH (Attrition / Error) */
+.result-yes h3, .result-yes .result-icon svg {
+    color: #EF4444; /* Merah */
+}
+.result-yes {
+    /* Tambahkan border dan glow merah */
+    border-color: #EF4444;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+}
